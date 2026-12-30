@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "part": {
+    "number": "EX-1",
+    "name": "定长圆棒",
+    "revision": "A",
+    "units": "mm",
+    "material": "铝棒（示例）",
+    "lot": 10,
+    "source": "教学任务，长度 80 ±0.5 mm"
+  },
+  "stock": {
+    "shape": "round",
+    "diameter_mm": 12,
+    "length_mm": 80,
+    "density_kg_m3": 2700,
+    "basis": "按每件公称长度估算，不含锯缝"
+  },
+  "time_basis": "仅供演示，含装卸和测长",
+  "workshop": [
+    {
+      "id": "SAW",
+      "name": "带锯床",
+      "capabilities": [
+        "saw"
+      ],
+      "active": true,
+      "rate": 60
+    }
+  ],
+  "features": [
+    {
+      "id": "C01",
+      "label": "长度",
+      "spec": "80 ±0.5",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 79.5,
+      "upper": 80.5,
+      "gauge": "卡尺",
+      "page": 1,
+      "source": "任务单第 1 页",
+      "verified": true
+    }
+  ],
+  "setups": [
+    {
+      "id": "S1",
+      "datum": "圆棒外圆与端挡",
+      "hold": "V 形支承配夹钳",
+      "risk": "锯斜",
+      "check": "复核两侧长度"
+    }
+  ],
+  "steps": [
+    {
+      "id": "OP10",
+      "after": [],
+      "action": "定长锯切后测量",
+      "capability": "saw",
+      "machine": null,
+      "setup": "S1",
+      "tool": "带锯条、卡尺",
+      "setup_min": 5,
+      "run_min": 1,
+      "makes": [
+        "C01"
+      ],
+      "checks": [
+        "C01"
+      ]
+    }
+  ],
+  "open_questions": [],
+  "pricing": {
+    "currency": "CNY",
+    "material_per_kg": 26,
+    "extra_per_piece": 0,
+    "markup": 0.2,
+    "tax": 0.13,
+    "basis": "教学费率，每批准备一次。示例不计包装、锯缝与端头损失。"
+  }
+}

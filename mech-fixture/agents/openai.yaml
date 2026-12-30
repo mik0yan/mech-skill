@@ -1,0 +1,4 @@
+interface:
+  display_name: "装夹与定位复核"
+  short_description: "分析六个自由度、夹紧受力、换装误差和支承稳定性"
+  default_prompt: "请使用 $mech-fixture 核对基准、夹紧力路径、支承稳定性与刀具避让，列出待做的现场验证。"
