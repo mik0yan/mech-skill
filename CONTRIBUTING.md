@@ -27,6 +27,8 @@ python tools/package.py --out build/packages
 
 选择尚不存在的打包目录。`mech-skills.zip` 含完整八项，七个专项另有独立 ZIP。`SHA256SUMS` 记录每份 ZIP 的校验值。在同一环境和同一份源码上重复打包应产生相同的字节。将解压后的 `mech-*` 目录放在同一层，保留各自的 `LICENSE`、`agents`、`references` 和 `scripts`。
 
+发布改动过的技能时，将新生成的八份 ZIP 及校验清单一起更新到 `packages/`，再跑测试。测试会逐文件比对压缩包与技能源码，避免发布过时副本。
+
 ## 手工验收
 
 1. 在新会话中确认八个技能能被识别，逐一核对显示名及默认提示语。

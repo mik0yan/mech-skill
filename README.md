@@ -2,7 +2,7 @@
 
 从一张零件图开始，整理图纸要求、选择工位、编制工艺卡、估算批量成本，再把每项检验要求对应到图上的气泡和首件记录。**8 个中文 Agent Skills** 可在 Codex 中组合使用。已有结构化工单时，Python 3.10+ 即可在本地复算。
 
-[安装与使用](docs/guide.md) · [应用示例](examples/README.md) · [工单字段](skills/mech-workflow/references/job-v1.md) · [参考项目](docs/sources.md) · [验证与贡献](CONTRIBUTING.md)
+[下载全部技能](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-skills.zip) · [单项下载](packages/README.md) · [安装与使用](docs/guide.md) · [应用示例](examples/README.md) · [工单字段](skills/mech-workflow/references/job-v1.md) · [参考项目](docs/sources.md) · [验证与贡献](CONTRIBUTING.md)
 
 ## 先看一件定位隔套
 
@@ -36,6 +36,8 @@ python skills/mech-quote/scripts/quote.py build/demo/ledger.json --lots 1 20 100
 所有价格、机时、材料和测量数据均为教学假设。重复运行请更换输出目录。删除命令里的 `--out build/demo` 可只看摘要。
 
 ### 在 Codex 中使用
+
+只需技能时，下载[技能包](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-skills.zip)，将解压后的八个 `mech-*` 目录放入 `~/.agents/skills/`，保持同级。已有完整源码时也可以使用安装器。
 
 ```sh
 python install.py --dry-run

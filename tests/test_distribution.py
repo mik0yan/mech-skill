@@ -79,6 +79,22 @@ class Distribution(Sandbox):
         self.assertIn("EX-1", result.stdout)
         self.assertTrue((self.tmp / "new/quote.md").is_file())
 
+    def test_published_archives_match_skill_files(self):
+        base = ROOT / "packages"
+        sums = (base / "SHA256SUMS").read_text(encoding="ascii").splitlines()
+        published = {name: sha for sha, name in (row.split("  ") for row in sums)}
+        self.assertEqual(set(published), {f"{k}.zip" for k in NAMES if k != "mech-workflow"}
+                         | {"mech-skills.zip"})
+        fresh = self.tmp / "rebuilt"
+        self.cli("tools/package.py", "--out", fresh)
+        for name, checksum in published.items():
+            with self.subTest(zip=name):
+                self.assertEqual(hashlib.sha256((base / name).read_bytes()).hexdigest(), checksum)
+                with ZipFile(base / name) as saved, ZipFile(fresh / name) as local:
+                    self.assertEqual(saved.namelist(), local.namelist())
+                    for member in saved.namelist():
+                        self.assertEqual(saved.read(member), local.read(member), member)
+
     def test_archives_reproduce_and_extract_directly(self):
         a, b = self.tmp / "a", self.tmp / "b"
         for folder in (a, b):
