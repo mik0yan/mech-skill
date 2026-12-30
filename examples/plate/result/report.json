@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "status": "DRAFT",
+  "part": {
+    "number": "MP-204",
+    "name": "双孔垫板",
+    "revision": "B",
+    "units": "mm",
+    "material": "6061-T6 铝合金",
+    "lot": 8,
+    "source": "requirements.md 教学规格 B 版"
+  },
+  "stock": {
+    "shape": "box",
+    "length_mm": 104,
+    "width_mm": 64,
+    "height_mm": 14,
+    "density_kg_m3": 2700,
+    "basis": "教学锯后方料，厚度两面共留 2 mm，长宽各共留 4 mm。"
+  },
+  "mass_kg": 0.2515968,
+  "features": [
+    {
+      "id": "C01",
+      "label": "长度",
+      "spec": "100 ±0.10",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 99.9,
+      "upper": 100.1,
+      "gauge": "数显卡尺",
+      "page": 1,
+      "source": "条款 1",
+      "verified": true
+    },
+    {
+      "id": "C02",
+      "label": "宽度",
+      "spec": "60 ±0.10",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 59.9,
+      "upper": 60.1,
+      "gauge": "数显卡尺",
+      "page": 1,
+      "source": "条款 1",
+      "verified": true
+    },
+    {
+      "id": "C03",
+      "label": "厚度",
+      "spec": "12 ±0.05",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 11.95,
+      "upper": 12.05,
+      "gauge": "外径千分尺",
+      "page": 1,
+      "source": "条款 1",
+      "verified": true
+    },
+    {
+      "id": "C04",
+      "label": "两通孔直径",
+      "spec": "2 × Ø8.5 ±0.10",
+      "kind": "limit",
+      "count": 2,
+      "unit": "mm",
+      "lower": 8.4,
+      "upper": 8.6,
+      "gauge": "内径量具",
+      "page": 1,
+      "source": "条款 2",
+      "verified": true,
+      "positions": [
+        "左孔",
+        "右孔"
+      ]
+    },
+    {
+      "id": "C05",
+      "label": "左孔 X",
+      "spec": "20 ±0.10",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 19.9,
+      "upper": 20.1,
+      "gauge": "三坐标测量机",
+      "page": 1,
+      "source": "条款 2",
+      "verified": true
+    },
+    {
+      "id": "C06",
+      "label": "右孔 X",
+      "spec": "80 ±0.10",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 79.9,
+      "upper": 80.1,
+      "gauge": "三坐标测量机",
+      "page": 1,
+      "source": "条款 2",
+      "verified": true
+    },
+    {
+      "id": "C07",
+      "label": "两孔 Y",
+      "spec": "30 ±0.10",
+      "kind": "limit",
+      "count": 2,
+      "unit": "mm",
+      "lower": 29.9,
+      "upper": 30.1,
+      "gauge": "三坐标测量机",
+      "page": 1,
+      "source": "条款 2",
+      "verified": true,
+      "positions": [
+        "左孔",
+        "右孔"
+      ]
+    },
+    {
+      "id": "C08",
+      "label": "去毛刺",
+      "spec": "孔口及外缘去毛刺",
+      "kind": "attribute",
+      "count": 1,
+      "unit": "属性",
+      "lower": null,
+      "upper": null,
+      "gauge": "目视放大镜",
+      "page": 1,
+      "source": "条款 3",
+      "verified": true
+    }
+  ],
+  "time_basis": "示例估时，准备按一次换型计，作业含装卸。",
+  "setups": [
+    {
+      "id": "A1",
+      "datum": "毛坯大面",
+      "hold": "虎钳与平行垫",
+      "risk": "夹持量不足",
+      "check": "核垫高、压紧和进刀避让"
+    },
+    {
+      "id": "A2",
+      "datum": "已加工底面和两侧边",
+      "hold": "分次换向定位",
+      "risk": "换装误差",
+      "check": "校正侧边，卸夹后复测平面和厚度"
+    },
+    {
+      "id": "A3",
+      "datum": "底面、下边、左边",
+      "hold": "三支承、两侧挡、一端挡及压紧件",
+      "risk": "支点与钻尖干涉",
+      "check": "核孔底避让，复核侧向力与挠度",
+      "support": {
+        "points": [
+          [
+            10,
+            10
+          ],
+          [
+            90,
+            10
+          ],
+          [
+            50,
+            52
+          ]
+        ],
+        "load_xy": [
+          50,
+          24
+        ],
+        "force_n": 900
+      }
+    },
+    {
+      "id": "A4",
+      "datum": "已加工表面",
+      "hold": "软垫托持",
+      "risk": "划伤",
+      "check": "清洁后检查边缘"
+    },
+    {
+      "id": "A5",
+      "datum": "图示左下角和底面",
+      "hold": "测量台",
+      "risk": "坐标系镜像",
+      "check": "按左孔和右孔分别记录"
+    }
+  ],
+  "support_checks": {
+    "A3": {
+      "projection": "INSIDE",
+      "reactions_n": [
+        300.0,
+        300.0,
+        300.0
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "OP10",
+      "after": [],
+      "action": "核料，粗铣并建立底面与侧向基准",
+      "capability": "mill",
+      "machine": "M1",
+      "setup": "A1",
+      "tool": "面铣刀、立铣刀",
+      "setup_min": 15,
+      "run_min": 3,
+      "makes": [],
+      "checks": [],
+      "machine_name": "立加 01",
+      "rate": 144
+    },
+    {
+      "id": "OP20",
+      "after": [
+        "OP10"
+      ],
+      "action": "翻面精铣至厚度，分次精铣四侧",
+      "capability": "mill",
+      "machine": "M1",
+      "setup": "A2",
+      "tool": "面铣刀、立铣刀",
+      "setup_min": 22,
+      "run_min": 6,
+      "makes": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "checks": [
+        "C03"
+      ],
+      "machine_name": "立加 01",
+      "rate": 144
+    },
+    {
+      "id": "OP30",
+      "after": [
+        "OP20"
+      ],
+      "action": "按左下角坐标定位并钻通两孔",
+      "capability": "mill",
+      "machine": "M2",
+      "setup": "A3",
+      "tool": "定点钻、麻花钻",
+      "setup_min": 12,
+      "run_min": 2,
+      "makes": [
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "checks": [
+        "C04"
+      ],
+      "machine_name": "立加 02",
+      "rate": 165
+    },
+    {
+      "id": "OP40",
+      "after": [
+        "OP30"
+      ],
+      "action": "清除孔口毛刺，清洗外缘",
+      "capability": "bench",
+      "machine": "B1",
+      "setup": "A4",
+      "tool": "去毛刺工具",
+      "setup_min": 2,
+      "run_min": 1,
+      "makes": [
+        "C08"
+      ],
+      "checks": [],
+      "machine_name": "修整台",
+      "rate": 60
+    },
+    {
+      "id": "OP50",
+      "after": [
+        "OP40"
+      ],
+      "action": "复核外形、孔径、两孔坐标与外观",
+      "capability": "inspect",
+      "machine": "Q1",
+      "setup": "A5",
+      "tool": "见特性清单",
+      "setup_min": 12,
+      "run_min": 3,
+      "makes": [],
+      "checks": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "machine_name": "计量室",
+      "rate": 100
+    }
+  ],
+  "trace": {
+    "C01": {
+      "made": "OP20",
+      "inspected": [
+        "OP50"
+      ]
+    },
+    "C02": {
+      "made": "OP20",
+      "inspected": [
+        "OP50"
+      ]
+    },
+    "C03": {
+      "made": "OP20",
+      "inspected": [
+        "OP20",
+        "OP50"
+      ]
+    },
+    "C04": {
+      "made": "OP30",
+      "inspected": [
+        "OP30",
+        "OP50"
+      ]
+    },
+    "C05": {
+      "made": "OP30",
+      "inspected": [
+        "OP50"
+      ]
+    },
+    "C06": {
+      "made": "OP30",
+      "inspected": [
+        "OP50"
+      ]
+    },
+    "C07": {
+      "made": "OP30",
+      "inspected": [
+        "OP50"
+      ]
+    },
+    "C08": {
+      "made": "OP40",
+      "inspected": [
+        "OP50"
+      ]
+    }
+  },
+  "workshop_ref": null,
+  "inspection": {
+    "sample": null,
+    "rows": [
+      {
+        "balloon": 1,
+        "id": "C01",
+        "index": 1,
+        "position": null,
+        "status": "PENDING",
+        "reading": null
+      },
+      {
+        "balloon": 2,
+        "id": "C02",
+        "index": 1,
+        "position": null,
+        "status": "PENDING",
+        "reading": null
+      },
+      {
+        "balloon": 3,
+        "id": "C03",
+        "index": 1,
+        "position": null,
+        "status": "PENDING",
+        "reading": null
+      },
+      {
+        "balloon": 4,
+        "id": "C04",
+        "index": 1,
+        "position": "左孔",
+        "status": "PENDING",
+        "reading": null
+      },
+      {
+        "balloon": 4,
+        "id": "C04",
+        "index": 2,
+        "position": "右孔",
+        "status": "PENDING",
+        "reading": null
+      },
+      {
+        "balloon": 5,
+        "id": "C05",
+        "index": 1,
+        "position": null,
+        "status": "PENDING",
+        "reading": null
+      },
+      {
+        "balloon": 6,
+        "id": "C06",
+        "index": 1,
+        "position": null,
+        "status": "PENDING",
+        "reading": null
+      },
+      {
+        "balloon": 7,
+        "id": "C07",
+        "index": 1,
+        "position": "左孔",
+        "status": "PENDING",
+        "reading": null
+      },
+      {
+        "balloon": 7,
+        "id": "C07",
+        "index": 2,
+        "position": "右孔",
+        "status": "PENDING",
+        "reading": null
+      },
+      {
+        "balloon": 8,
+        "id": "C08",
+        "index": 1,
+        "position": null,
+        "status": "PENDING",
+        "reading": null
+      }
+    ],
+    "holds": []
+  },
+  "holds": [],
+  "ledger": {
+    "number": "MP-204",
+    "revision": "B",
+    "lot": 8,
+    "mass_kg": 0.2515968,
+    "pricing": {
+      "currency": "CNY",
+      "material_per_kg": 27,
+      "extra_per_piece": 2,
+      "markup": 0.15,
+      "tax": 0.13,
+      "basis": "教学假设费率，其他费用含包装。忽略损耗与回收，每批仅准备一次。"
+    },
+    "time_basis": "示例估时，准备按一次换型计，作业含装卸。",
+    "operations": [
+      {
+        "id": "OP10",
+        "machine": "M1",
+        "setup_min": 15,
+        "run_min": 3,
+        "rate": 144
+      },
+      {
+        "id": "OP20",
+        "machine": "M1",
+        "setup_min": 22,
+        "run_min": 6,
+        "rate": 144
+      },
+      {
+        "id": "OP30",
+        "machine": "M2",
+        "setup_min": 12,
+        "run_min": 2,
+        "rate": 165
+      },
+      {
+        "id": "OP40",
+        "machine": "B1",
+        "setup_min": 2,
+        "run_min": 1,
+        "rate": 60
+      },
+      {
+        "id": "OP50",
+        "machine": "Q1",
+        "setup_min": 12,
+        "run_min": 3,
+        "rate": 100
+      }
+    ]
+  },
+  "quote": {
+    "currency": "CNY",
+    "lot": 8,
+    "material_unit": 6.7931136,
+    "extra_unit": 2.0,
+    "setup_batch": 143.8,
+    "run_unit": 33.1,
+    "setup_unit": 17.975,
+    "cost_unit": 59.8681136,
+    "net_unit": 68.85,
+    "gross_unit": 77.8,
+    "gross_batch": 622.4,
+    "breakdown": [
+      {
+        "id": "OP10",
+        "setup_batch": 36.0,
+        "run_unit": 7.2,
+        "cost_unit": 11.7
+      },
+      {
+        "id": "OP20",
+        "setup_batch": 52.8,
+        "run_unit": 14.4,
+        "cost_unit": 21.0
+      },
+      {
+        "id": "OP30",
+        "setup_batch": 33.0,
+        "run_unit": 5.5,
+        "cost_unit": 9.625
+      },
+      {
+        "id": "OP40",
+        "setup_batch": 2.0,
+        "run_unit": 1.0,
+        "cost_unit": 1.25
+      },
+      {
+        "id": "OP50",
+        "setup_batch": 20.0,
+        "run_unit": 5.0,
+        "cost_unit": 7.5
+      }
+    ]
+  },
+  "sources": {
+    "job": "a909885c6ce34b0eb18c2265676d216d676d89894dddffd8a2439b08a9ccfb8c",
+    "drawing": null,
+    "measurements": null,
+    "workshop": null
+  }
+}

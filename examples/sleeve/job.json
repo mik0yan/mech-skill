@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "part": {
+    "number": "MS-101",
+    "name": "定位隔套",
+    "revision": "A",
+    "units": "mm",
+    "material": "45 钢",
+    "lot": 20,
+    "source": "drawing.pdf 第 1 页，教学图样",
+    "drawing_sha256": "47c11f70a7cb646eb60823443b6c011ff6e635183e824c4546cea24c370ff81b"
+  },
+  "stock": {
+    "shape": "round",
+    "diameter_mm": 55,
+    "length_mm": 30,
+    "density_kg_m3": 7850,
+    "basis": "教学选料。直径留量 5 mm，长度留量 6 mm，按锯后单件计重。"
+  },
+  "time_basis": "教学估算，机时费率含人工。作业含装卸，首件复核并入准备时间。",
+  "workshop": [
+    {
+      "id": "SAW1",
+      "name": "带锯床 01",
+      "capabilities": [
+        "saw"
+      ],
+      "active": true,
+      "rate": 60
+    },
+    {
+      "id": "LAT1",
+      "name": "数控车床 01",
+      "capabilities": [
+        "turn"
+      ],
+      "active": true,
+      "rate": 120
+    },
+    {
+      "id": "LAT2",
+      "name": "数控车床 02",
+      "capabilities": [
+        "turn"
+      ],
+      "active": false,
+      "rate": 140
+    },
+    {
+      "id": "BN1",
+      "name": "钳工台",
+      "capabilities": [
+        "bench"
+      ],
+      "active": true,
+      "rate": 54
+    },
+    {
+      "id": "QC1",
+      "name": "检验台",
+      "capabilities": [
+        "inspect"
+      ],
+      "active": true,
+      "rate": 90
+    }
+  ],
+  "features": [
+    {
+      "id": "C01",
+      "label": "外圆直径",
+      "spec": "Ø50 ±0.03",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 49.97,
+      "upper": 50.03,
+      "gauge": "外径千分尺",
+      "page": 1,
+      "source": "P1 剖视右侧",
+      "verified": true,
+      "at": [
+        0.92,
+        0.38806
+      ],
+      "target": [
+        0.871,
+        0.38806
+      ]
+    },
+    {
+      "id": "C02",
+      "label": "通孔直径",
+      "spec": "Ø24 +0.04/0",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 24,
+      "upper": 24.04,
+      "gauge": "内径量表及校对环",
+      "page": 1,
+      "source": "P1 端视中心",
+      "verified": true,
+      "at": [
+        0.298,
+        0.406
+      ],
+      "target": [
+        0.289,
+        0.433
+      ]
+    },
+    {
+      "id": "C03",
+      "label": "总长",
+      "spec": "24 ±0.05",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 23.95,
+      "upper": 24.05,
+      "gauge": "外径千分尺",
+      "page": 1,
+      "source": "P1 剖视下方",
+      "verified": true,
+      "at": [
+        0.816,
+        0.753731
+      ],
+      "target": [
+        0.777,
+        0.753731
+      ]
+    },
+    {
+      "id": "C04",
+      "label": "两端面粗糙度",
+      "spec": "Ra ≤3.2",
+      "kind": "limit",
+      "count": 2,
+      "unit": "µm",
+      "lower": null,
+      "upper": 3.2,
+      "gauge": "粗糙度仪",
+      "page": 1,
+      "source": "P1 注释第一行",
+      "verified": true,
+      "at": [
+        0.051,
+        0.844776
+      ],
+      "target": [
+        0.095,
+        0.844776
+      ],
+      "positions": [
+        "首车端面",
+        "翻面端面"
+      ],
+      "nonnegative": true
+    },
+    {
+      "id": "C05",
+      "label": "去毛刺",
+      "spec": "全件无毛刺",
+      "kind": "attribute",
+      "count": 1,
+      "unit": "属性",
+      "lower": null,
+      "upper": null,
+      "gauge": "目视及放大镜",
+      "page": 1,
+      "source": "P1 注释第二行",
+      "verified": true,
+      "at": [
+        0.051,
+        0.897015
+      ],
+      "target": [
+        0.095,
+        0.897015
+      ]
+    }
+  ],
+  "setups": [
+    {
+      "id": "S1",
+      "datum": "棒料外圆和端挡",
+      "hold": "锯床虎钳",
+      "risk": "斜切导致端面余量不足",
+      "check": "实测最短母线并核料号"
+    },
+    {
+      "id": "S2",
+      "datum": "毛坯外圆和端部",
+      "hold": "软爪夹持毛坯",
+      "risk": "悬伸过长或钻透干涉",
+      "check": "核夹持长度和通孔出口空间"
+    },
+    {
+      "id": "S3",
+      "datum": "精孔和已车端面",
+      "hold": "短胀套心轴靠肩",
+      "risk": "涨紧使孔径变化或挡刀",
+      "check": "校跳动和端面避让，卸夹复测"
+    },
+    {
+      "id": "S4",
+      "datum": "已加工外圆",
+      "hold": "软垫托持",
+      "risk": "棱边磕伤",
+      "check": "目视内外孔口和端面"
+    },
+    {
+      "id": "S5",
+      "datum": "自由状态清洁表面",
+      "hold": "计量台支承",
+      "risk": "温差和测力影响",
+      "check": "等温、校对量具，核取样条件"
+    }
+  ],
+  "steps": [
+    {
+      "id": "OP10",
+      "after": [],
+      "action": "核料，锯切圆棒至毛坯长度",
+      "capability": "saw",
+      "machine": null,
+      "setup": "S1",
+      "tool": "带锯条",
+      "setup_min": 10,
+      "run_min": 1.5,
+      "makes": [],
+      "checks": []
+    },
+    {
+      "id": "OP20",
+      "after": [
+        "OP10"
+      ],
+      "action": "车首端面，钻通、粗镗并精镗内孔",
+      "capability": "turn",
+      "machine": null,
+      "setup": "S2",
+      "tool": "端面车刀、钻头、镗刀",
+      "setup_min": 24,
+      "run_min": 5,
+      "makes": [
+        "C02"
+      ],
+      "checks": [
+        "C02"
+      ]
+    },
+    {
+      "id": "OP30",
+      "after": [
+        "OP20"
+      ],
+      "action": "以内孔定位，粗精车外圆，精车另一端至总长",
+      "capability": "turn",
+      "machine": null,
+      "setup": "S3",
+      "tool": "外圆车刀、端面车刀",
+      "setup_min": 18,
+      "run_min": 3.5,
+      "makes": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "checks": [
+        "C01",
+        "C03"
+      ]
+    },
+    {
+      "id": "OP40",
+      "after": [
+        "OP30"
+      ],
+      "action": "清理孔口和棱边毛刺，清洗工件",
+      "capability": "bench",
+      "machine": null,
+      "setup": "S4",
+      "tool": "去毛刺工具",
+      "setup_min": 2,
+      "run_min": 1,
+      "makes": [
+        "C05"
+      ],
+      "checks": [
+        "C05"
+      ]
+    },
+    {
+      "id": "OP50",
+      "after": [
+        "OP40"
+      ],
+      "action": "卸夹后复测尺寸、两端面粗糙度及外观",
+      "capability": "inspect",
+      "machine": null,
+      "setup": "S5",
+      "tool": "见检验特性表",
+      "setup_min": 6,
+      "run_min": 2,
+      "makes": [],
+      "checks": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ]
+    }
+  ],
+  "pricing": {
+    "currency": "CNY",
+    "material_per_kg": 8,
+    "extra_per_piece": 1.2,
+    "markup": 0.2,
+    "tax": 0.13,
+    "basis": "教学假设费率，其他费用含包装。忽略损耗与回收，每批仅准备一次。"
+  },
+  "open_questions": []
+}

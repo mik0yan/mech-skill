@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械零件核价"
+  short_description: "按毛坯、工时、机时费率及批量计算可追溯的单价"
+  default_prompt: "请使用 $mech-quote 核算单件材料及各工序成本，列出批量变化后的未税和含税参考价。"

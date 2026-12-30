@@ -1,0 +1,48 @@
+{
+  "number": "MP-204",
+  "revision_before": "B",
+  "revision_after": "C",
+  "part_changes": {
+    "lot": {
+      "before": 8,
+      "after": null
+    },
+    "revision": {
+      "before": "B",
+      "after": "C"
+    },
+    "source": {
+      "before": "requirements.md 教学规格 B 版",
+      "after": "变更询价 C，孔径尚待客户确认"
+    }
+  },
+  "features": [
+    {
+      "id": "C04",
+      "change": "CHANGED",
+      "balloon_before": 4,
+      "balloon_after": 4,
+      "fields": {
+        "lower": {
+          "before": 8.4,
+          "after": null
+        },
+        "spec": {
+          "before": "2 × Ø8.5 ±0.10",
+          "after": "2 × Ø8.5（仅沿用上版供比较）"
+        },
+        "upper": {
+          "before": 8.6,
+          "after": null
+        },
+        "verified": {
+          "before": true,
+          "after": false
+        }
+      }
+    }
+  ],
+  "unverified_after": [
+    "C04"
+  ]
+}

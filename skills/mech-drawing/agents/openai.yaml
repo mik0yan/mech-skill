@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械图纸识读"
+  short_description: "从 PDF 或图片整理带页码、视图和依据的检验特性"
+  default_prompt: "请使用 $mech-drawing 提取图样中的尺寸、技术要求和图面位置，把模糊或冲突的内容分开列出。"

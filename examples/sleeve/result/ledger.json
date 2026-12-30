@@ -1,0 +1,52 @@
+{
+  "number": "MS-101",
+  "revision": "A",
+  "lot": 20,
+  "mass_kg": 0.5595078341272997,
+  "pricing": {
+    "currency": "CNY",
+    "material_per_kg": 8,
+    "extra_per_piece": 1.2,
+    "markup": 0.2,
+    "tax": 0.13,
+    "basis": "教学假设费率，其他费用含包装。忽略损耗与回收，每批仅准备一次。"
+  },
+  "time_basis": "教学估算，机时费率含人工。作业含装卸，首件复核并入准备时间。",
+  "operations": [
+    {
+      "id": "OP10",
+      "machine": "SAW1",
+      "setup_min": 10,
+      "run_min": 1.5,
+      "rate": 60
+    },
+    {
+      "id": "OP20",
+      "machine": "LAT1",
+      "setup_min": 24,
+      "run_min": 5,
+      "rate": 120
+    },
+    {
+      "id": "OP30",
+      "machine": "LAT1",
+      "setup_min": 18,
+      "run_min": 3.5,
+      "rate": 120
+    },
+    {
+      "id": "OP40",
+      "machine": "BN1",
+      "setup_min": 2,
+      "run_min": 1,
+      "rate": 54
+    },
+    {
+      "id": "OP50",
+      "machine": "QC1",
+      "setup_min": 6,
+      "run_min": 2,
+      "rate": 90
+    }
+  ]
+}

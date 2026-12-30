@@ -1,0 +1,29 @@
+{
+  "number": "SA-007",
+  "revision": "A",
+  "lot": 50,
+  "mass_kg": 0.02442902447431423,
+  "pricing": {
+    "currency": "CNY",
+    "material_per_kg": 26,
+    "extra_per_piece": 0,
+    "markup": 0.2,
+    "tax": 0.13,
+    "basis": "教学假设，材料按每千克 26 元计，机时按 SHOP-A R2 清单。其他费用不计。"
+  },
+  "time_basis": "教学定额，准备时间含定尺调机，每件含装卸及测长。",
+  "operations": [
+    {
+      "id": "OP10",
+      "machine": "SAW2",
+      "setup_min": 5,
+      "run_min": 1,
+      "rate": 72
+    }
+  ],
+  "workshop_ref": {
+    "id": "SHOP-A",
+    "revision": "R2",
+    "basis": "教学车间，锯切费率含人工和锯条，停用机台不参与选型。"
+  }
+}

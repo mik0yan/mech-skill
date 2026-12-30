@@ -1,0 +1,26 @@
+{
+  "id": "SHOP-A",
+  "revision": "R2",
+  "currency": "CNY",
+  "basis": "教学车间，锯切费率含人工和锯条，停用机台不参与选型。",
+  "machines": [
+    {
+      "id": "SAW1",
+      "name": "带锯床 01",
+      "capabilities": [
+        "saw"
+      ],
+      "active": false,
+      "rate": 54
+    },
+    {
+      "id": "SAW2",
+      "name": "带锯床 02",
+      "capabilities": [
+        "saw"
+      ],
+      "active": true,
+      "rate": 72
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "number": "MS-101",
+  "revision": "A",
+  "sample": "SIM-01",
+  "records": [
+    {
+      "id": "C01",
+      "index": 1,
+      "value": 50.03,
+      "unit": "mm",
+      "instrument": "MIC-01",
+      "source": "模拟试验记录 SIM-01"
+    },
+    {
+      "id": "C02",
+      "index": 1,
+      "value": 24.052,
+      "unit": "mm",
+      "instrument": "BORE-01",
+      "source": "模拟试验记录 SIM-01"
+    },
+    {
+      "id": "C03",
+      "index": 1,
+      "value": 23.95,
+      "unit": "mm",
+      "instrument": "MIC-02",
+      "source": "模拟试验记录 SIM-01"
+    },
+    {
+      "id": "C04",
+      "index": 1,
+      "value": 2.7,
+      "unit": "µm",
+      "instrument": "RA-01",
+      "source": "模拟试验记录 SIM-01"
+    },
+    {
+      "id": "C05",
+      "index": 1,
+      "value": "未见毛刺",
+      "unit": "属性",
+      "instrument": "MAG-01",
+      "source": "模拟试验记录 SIM-01"
+    }
+  ]
+}

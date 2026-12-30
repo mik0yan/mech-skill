@@ -1,0 +1,4 @@
+interface:
+  display_name: "机加工计算与查证"
+  short_description: "复算毛坯质量、转速、进给和切削时间，标明参数来源"
+  default_prompt: "请使用 $mech-handbook 按给出的尺寸和工艺参数复算用料与工时，保留单位、假设和适用条件。"

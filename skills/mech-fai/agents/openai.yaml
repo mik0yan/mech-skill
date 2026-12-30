@@ -1,0 +1,4 @@
+interface:
+  display_name: "气泡图与首件检验"
+  short_description: "按同一特性台账编号、标注 PDF 并核查首件记录"
+  default_prompt: "请使用 $mech-fai 用同一份特性台账制作气泡图和首检记录，保留空白实测栏并标明需复核的要求。"

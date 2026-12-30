@@ -1,0 +1,52 @@
+{
+  "number": "MP-204",
+  "revision": "B",
+  "lot": 8,
+  "mass_kg": 0.2515968,
+  "pricing": {
+    "currency": "CNY",
+    "material_per_kg": 27,
+    "extra_per_piece": 2,
+    "markup": 0.15,
+    "tax": 0.13,
+    "basis": "教学假设费率，其他费用含包装。忽略损耗与回收，每批仅准备一次。"
+  },
+  "time_basis": "示例估时，准备按一次换型计，作业含装卸。",
+  "operations": [
+    {
+      "id": "OP10",
+      "machine": "M1",
+      "setup_min": 15,
+      "run_min": 3,
+      "rate": 144
+    },
+    {
+      "id": "OP20",
+      "machine": "M1",
+      "setup_min": 22,
+      "run_min": 6,
+      "rate": 144
+    },
+    {
+      "id": "OP30",
+      "machine": "M2",
+      "setup_min": 12,
+      "run_min": 2,
+      "rate": 165
+    },
+    {
+      "id": "OP40",
+      "machine": "B1",
+      "setup_min": 2,
+      "run_min": 1,
+      "rate": 60
+    },
+    {
+      "id": "OP50",
+      "machine": "Q1",
+      "setup_min": 12,
+      "run_min": 3,
+      "rate": 100
+    }
+  ]
+}

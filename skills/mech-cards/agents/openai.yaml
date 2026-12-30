@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械加工工艺卡"
+  short_description: "把已核实的路线整理成可编辑的工艺卡与工序明细"
+  default_prompt: "请使用 $mech-cards 根据已有工单和工厂模板整理过程卡与工序明细，列出未确认字段。"

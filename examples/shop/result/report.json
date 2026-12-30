@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "status": "DRAFT",
+  "part": {
+    "number": "SA-007",
+    "name": "定长圆棒",
+    "revision": "A",
+    "units": "mm",
+    "material": "铝棒（示例）",
+    "lot": 50,
+    "source": "教学任务，长度 80 ±0.5 mm"
+  },
+  "stock": {
+    "shape": "round",
+    "diameter_mm": 12,
+    "length_mm": 80,
+    "density_kg_m3": 2700,
+    "basis": "按每件公称长度估算，不含锯缝"
+  },
+  "mass_kg": 0.02442902447431423,
+  "features": [
+    {
+      "id": "C01",
+      "label": "长度",
+      "spec": "80 ±0.5",
+      "kind": "limit",
+      "count": 1,
+      "unit": "mm",
+      "lower": 79.5,
+      "upper": 80.5,
+      "gauge": "卡尺",
+      "page": 1,
+      "source": "任务单第 1 页",
+      "verified": true
+    }
+  ],
+  "time_basis": "教学定额，准备时间含定尺调机，每件含装卸及测长。",
+  "setups": [
+    {
+      "id": "S1",
+      "datum": "圆棒外圆与端挡",
+      "hold": "V 形支承配夹钳",
+      "risk": "锯斜",
+      "check": "复核两侧长度"
+    }
+  ],
+  "support_checks": {},
+  "steps": [
+    {
+      "id": "OP10",
+      "after": [],
+      "action": "定长锯切后测量",
+      "capability": "saw",
+      "machine": "SAW2",
+      "setup": "S1",
+      "tool": "带锯条、卡尺",
+      "setup_min": 5,
+      "run_min": 1,
+      "makes": [
+        "C01"
+      ],
+      "checks": [
+        "C01"
+      ],
+      "machine_name": "带锯床 02",
+      "rate": 72
+    }
+  ],
+  "trace": {
+    "C01": {
+      "made": "OP10",
+      "inspected": [
+        "OP10"
+      ]
+    }
+  },
+  "workshop_ref": {
+    "id": "SHOP-A",
+    "revision": "R2",
+    "basis": "教学车间，锯切费率含人工和锯条，停用机台不参与选型。"
+  },
+  "inspection": {
+    "sample": null,
+    "rows": [
+      {
+        "balloon": 1,
+        "id": "C01",
+        "index": 1,
+        "position": null,
+        "status": "PENDING",
+        "reading": null
+      }
+    ],
+    "holds": []
+  },
+  "holds": [],
+  "ledger": {
+    "number": "SA-007",
+    "revision": "A",
+    "lot": 50,
+    "mass_kg": 0.02442902447431423,
+    "pricing": {
+      "currency": "CNY",
+      "material_per_kg": 26,
+      "extra_per_piece": 0,
+      "markup": 0.2,
+      "tax": 0.13,
+      "basis": "教学假设，材料按每千克 26 元计，机时按 SHOP-A R2 清单。其他费用不计。"
+    },
+    "time_basis": "教学定额，准备时间含定尺调机，每件含装卸及测长。",
+    "operations": [
+      {
+        "id": "OP10",
+        "machine": "SAW2",
+        "setup_min": 5,
+        "run_min": 1,
+        "rate": 72
+      }
+    ],
+    "workshop_ref": {
+      "id": "SHOP-A",
+      "revision": "R2",
+      "basis": "教学车间，锯切费率含人工和锯条，停用机台不参与选型。"
+    }
+  },
+  "quote": {
+    "currency": "CNY",
+    "lot": 50,
+    "material_unit": 0.63515463633217,
+    "extra_unit": 0.0,
+    "setup_batch": 6.0,
+    "run_unit": 1.2,
+    "setup_unit": 0.12,
+    "cost_unit": 1.95515463633217,
+    "net_unit": 2.35,
+    "gross_unit": 2.66,
+    "gross_batch": 133.0,
+    "breakdown": [
+      {
+        "id": "OP10",
+        "setup_batch": 6.0,
+        "run_unit": 1.2,
+        "cost_unit": 1.32
+      }
+    ]
+  },
+  "sources": {
+    "job": "61d84dd52747a254b30a0523acdcf3a582e8f3e59ba4c7cc62fc88e40ed3ddd0",
+    "drawing": null,
+    "measurements": null,
+    "workshop": "52bd6092d499fff2963fb4808d432e31164e6750ba23101af2085bf3a9b05aee"
+  }
+}

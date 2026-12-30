@@ -1,0 +1,5 @@
+# Word 工艺卡
+python-docx>=1.1.2,<2
+# PDF 叠加气泡
+reportlab>=4.2,<5
+pypdf>=6.6,<8

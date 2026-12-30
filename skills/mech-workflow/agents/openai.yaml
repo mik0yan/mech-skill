@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械加工全流程"
+  short_description: "串联图纸、工装、工艺卡、成本估算和首件检验"
+  default_prompt: "请使用 $mech-workflow 处理这份零件图与车间条件，形成可追溯的工艺卡、核价草稿和首件检验计划，缺项分列。"
