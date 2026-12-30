@@ -8,18 +8,18 @@
 
 | 参考项目 | 借鉴的任务 | mech-skill 的实现 |
 | --- | --- | --- |
-| [YLY-hub-tech / machining-process-engineering](https://github.com/YLY-hub-tech/practical-agent-skills/blob/main/skills/machining-process-engineering/SKILL.md) | 读图、基准、毛坯、工艺、装夹及检验之间的复核 | [总流程](../skills/mech-workflow/SKILL.md)组织共同工单，[工艺](../skills/mech-process/SKILL.md)检查依赖与覆盖，[工装](../skills/mech-fixture/SKILL.md)列出现场验证项 |
+| [YLY-hub-tech / machining-process-engineering](https://github.com/YLY-hub-tech/practical-agent-skills/blob/main/skills/machining-process-engineering/SKILL.md) | 读图、基准、毛坯、工艺、装夹及检验之间的复核 | [总流程](../mech-workflow/SKILL.md)组织共同工单，[工艺](../mech-process/SKILL.md)检查依赖与覆盖，[工装](../mech-fixture/SKILL.md)列出现场验证项 |
 
 ## 二　专项能力
 
 | 参考项目 | 主要任务 | mech-skill 的实现 |
 | --- | --- | --- |
-| [ZWZFB / machining-process-fixture-design](https://github.com/ZWZFB/machining-process-fixture-design/blob/main/SKILL.md) | 工艺规程、夹具设计与审核 | [装夹与定位](../skills/mech-fixture/SKILL.md)记录工序前状态、约束与风险，附三点静力复算 |
-| [ZWZFB / machining-handbook-concise](https://github.com/ZWZFB/machining-handbook-concise/blob/main/SKILL.md) | 余量、机床、刀具和工艺参数查证 | [机加工查算](../skills/mech-handbook/SKILL.md)提供通用算式，要求按实际资料注明表号、版本和适用条件 |
-| [youk1230 / machining-process-cards](https://github.com/youk1230/mechanical-engineering-skills/blob/main/skills/machining-process-cards/SKILL.md) | 工艺卡、工序卡、工步及原模板校核 | [工艺卡](../skills/mech-cards/SKILL.md)从报告生成 Markdown 和通用 Word，提供企业模板字段映射 |
-| [fig55 / mechanical-drawing-analysis](https://github.com/fig55/mechanical-machining-agent-skills/blob/main/skills/mechanical-drawing-analysis/SKILL.md) | 图样转为结构化特性 | [识图](../skills/mech-drawing/SKILL.md)准备本地页图、标注证据、比较换版差异，图面内容由用户授权的助手或工程师识读 |
-| [lileaf56-dot / AI-Part-Cost-Estimator-](https://github.com/lileaf56-dot/AI-Part-Cost-Estimator-/blob/main/SKILL.md) | 分类估价、工序费用及报价表 | [核价](../skills/mech-quote/SKILL.md)按机加工工单核算材料、准备费、作业费与税费，附原创 Excel 隔套样表 |
-| [Slowpulp / auto-balloon-fai-v2](https://github.com/Slowpulp/auto-balloon-fai-v2/blob/main/SKILL.md) | 工程图气泡与检验表对应 | [首件检验](../skills/mech-fai/SKILL.md)用同一特性清单生成 PDF 气泡和分位置检验记录，检查摘要与样件版次 |
+| [ZWZFB / machining-process-fixture-design](https://github.com/ZWZFB/machining-process-fixture-design/blob/main/SKILL.md) | 工艺规程、夹具设计与审核 | [装夹与定位](../mech-fixture/SKILL.md)记录工序前状态、约束与风险，附三点静力复算 |
+| [ZWZFB / machining-handbook-concise](https://github.com/ZWZFB/machining-handbook-concise/blob/main/SKILL.md) | 余量、机床、刀具和工艺参数查证 | [机加工查算](../mech-handbook/SKILL.md)提供通用算式，要求按实际资料注明表号、版本和适用条件 |
+| [youk1230 / machining-process-cards](https://github.com/youk1230/mechanical-engineering-skills/blob/main/skills/machining-process-cards/SKILL.md) | 工艺卡、工序卡、工步及原模板校核 | [工艺卡](../mech-cards/SKILL.md)从报告生成 Markdown 和通用 Word，提供企业模板字段映射 |
+| [fig55 / mechanical-drawing-analysis](https://github.com/fig55/mechanical-machining-agent-skills/blob/main/skills/mechanical-drawing-analysis/SKILL.md) | 图样转为结构化特性 | [识图](../mech-drawing/SKILL.md)准备本地页图、标注证据、比较换版差异，图面内容由用户授权的助手或工程师识读 |
+| [lileaf56-dot / AI-Part-Cost-Estimator-](https://github.com/lileaf56-dot/AI-Part-Cost-Estimator-/blob/main/SKILL.md) | 分类估价、工序费用及报价表 | [核价](../mech-quote/SKILL.md)按机加工工单核算材料、准备费、作业费与税费，附原创 Excel 隔套样表 |
+| [Slowpulp / auto-balloon-fai-v2](https://github.com/Slowpulp/auto-balloon-fai-v2/blob/main/SKILL.md) | 工程图气泡与检验表对应 | [首件检验](../mech-fai/SKILL.md)用同一特性清单生成 PDF 气泡和分位置检验记录，检查摘要与样件版次 |
 
 ## 共用数据如何连接七个专项
 

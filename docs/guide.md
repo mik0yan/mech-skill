@@ -1,12 +1,32 @@
 # 安装与使用
 
-[返回首页](../README.md) · [应用示例](../examples/README.md) · [字段与单位](../skills/mech-workflow/references/job-v1.md)
+[返回首页](../README.md) · [应用示例](../examples/README.md) · [字段与单位](../mech-workflow/references/job-v1.md)
 
 ## 选择入口
 
 - 工艺员只想看结果，可以直接打开[示例工艺卡](../examples/sleeve/card.docx)、[核价样表](../examples/sleeve/worksheet.xlsx)和[气泡图](../examples/sleeve/balloon.pdf)。
 - 有 JSON 工单，想在本机校验和复算，可直接用 `python mech.py`。无需安装到助手中。
 - 需要助手读图、拟定工艺或按模板编制文件，请安装一个或多个 Skill。客户端需要能读写对应工作目录。处理图样还需要能看图的模型或人工提供的特性记录。
+
+## 导入 GitHub 仓库
+
+1. 在 CC Switch 的「技能」页打开「仓库管理」，选择「添加仓库」。不同版本的入口可能在右上角的更多菜单中。
+2. 将 `mik0yan/mech-skill` 填入「仓库 URL」。也可以使用完整地址 `https://github.com/mik0yan/mech-skill`。分支名填到独立的「分支」栏。
+3. 只想安装技能，选 [skills-only](https://github.com/mik0yan/mech-skill/tree/skills-only)。需要工单示例和工具，选 [main](https://github.com/mik0yan/mech-skill/tree/main)。两个分支均将八个技能放在根目录之下。选择其中一个来源即可。
+4. 添加后打开「仓库」，刷新并搜索 `mech-`。确认能看到 8 个名称。只做专项可按需安装，总流程需要八项目录同级放置。
+
+### 导入后显示 0 个技能
+
+- 如果之前导入过旧版，请点击「刷新仓库」重新扫描，核对分支为 `main` 或 `skills-only`。仓库地址中不要追加 `/tree/main`、`/skills` 或单个文件路径。
+- 若主分支仍显示 0，改用 `skills-only`。它仅含八个技能目录和各自的许可证，可减小下载量并使用独立的分支缓存。
+- 在同一网络中打开[轻量分支 ZIP](https://github.com/mik0yan/mech-skill/archive/refs/heads/skills-only.zip)检查能否下载。CC Switch 的旧版可能把下载失败或分支计数问题显示成 0，见[官方问题记录 #9273](https://github.com/farion1231/cc-switch/issues/9273)及[4.0.27 更新说明](https://github.com/farion1231/cc-switch/blob/main/docs/release-notes/v4.0.27-zh.md)。如使用受影响的旧版，建议更新后再刷新。
+- 无法在线读取时，下载[完整技能包](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-skills.zip)，在「添加 Skill → 从 ZIP 安装」中选择原 ZIP。该包直接包含八个同级目录。已有同名技能时先保留自己的修改，避免重复安装。
+
+### 检查目录结构
+
+在 `main` 源码目录可用 `python tools/check_import.py` 检查第一层的名称和文档，或用 `python tools/check_import.py packages/mech-skills.zip` 检查整套 ZIP。两者均应列出 8 项。此检查不读取客户端缓存或判断网络连通性。
+
+从 v0.1.0 更新的用户，请将专项脚本路径开头的 `skills/` 去掉。例如 `python mech-quote/scripts/quote.py examples/sleeve/result/ledger.json --lots 1 20 100`。`python mech.py` 和 `python install.py` 用法保持不变。
 
 ## 获取与安装
 
@@ -75,10 +95,10 @@ Poppler 属于系统工具。Debian / Ubuntu 可安装 `poppler-utils`，macOS �
 ### 2　整理图样与特性
 
 ```sh
-python skills/mech-drawing/scripts/prepare.py examples/sleeve/drawing.pdf --first 1 --last 1 --dpi 200 --out build/pages
+python mech-drawing/scripts/prepare.py examples/sleeve/drawing.pdf --first 1 --last 1 --dpi 200 --out build/pages
 ```
 
-检查 `build/pages/manifest.json` 中的原件 SHA-256 和页码。在实际任务中，先确认整套视图、标题栏和技术条件。可从[最小工单](../skills/mech-workflow/assets/minimal.json)或[完整隔套工单](../examples/sleeve/job.json)另存副本，清除示例数据，依照[字段约定](../skills/mech-workflow/references/job-v1.md)填入当前工程依据。
+检查 `build/pages/manifest.json` 中的原件 SHA-256 和页码。在实际任务中，先确认整套视图、标题栏和技术条件。可从[最小工单](../mech-workflow/assets/minimal.json)或[完整隔套工单](../examples/sleeve/job.json)另存副本，清除示例数据，依照[字段约定](../mech-workflow/references/job-v1.md)填入当前工程依据。
 
 - `spec` 保留原标注。将偏差换算为绝对上下限。无标准版本或模糊时填 `verified=false`，缺口写入 `open_questions`。
 - 同一图纸要求重复出现用 `count` 和 `positions`，位置名按检测顺序排列。公差、基准或表面要求不同应分成不同 ID。

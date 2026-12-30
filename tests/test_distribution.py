@@ -7,9 +7,37 @@ from zipfile import ZipFile
 
 from common import EXAMPLES, ROOT, SKILLS, Sandbox
 from install import NAMES
+from tools.check_import import check
 
 
 class Distribution(Sandbox):
+    def test_shallow_import_and_bundle_agree(self):
+        expected = sorted(f"{name}/SKILL.md" for name in NAMES)
+        self.assertEqual(check(ROOT), expected)
+        self.assertEqual(check(ROOT / "packages/mech-skills.zip"), expected)
+        self.assertFalse((ROOT / "SKILL.md").exists())
+        self.assertFalse((ROOT / "skills").exists() and list((ROOT / "skills").glob("*/SKILL.md")))
+
+    def test_github_wrapper_and_branch_import(self):
+        for branch in ("main", "skills-only"):
+            archive = self.tmp / f"{branch}.zip"
+            with ZipFile(archive, "w") as z:
+                z.writestr(f"mech-skill-{branch}/README.md", "mech-skill")
+                for name in NAMES:
+                    z.write(ROOT / name / "SKILL.md", f"mech-skill-{branch}/{name}/SKILL.md")
+            self.assertEqual(check(archive), check(ROOT))
+
+    def test_nested_and_shadowed_skills_rejected(self):
+        for path in ["SKILL.md", "skills/mech-fai/SKILL.md", "mech-fai/scripts/SKILL.md"]:
+            archive = self.tmp / "bad.zip"
+            with ZipFile(archive, "w") as z:
+                z.write(ROOT / "mech-fai/SKILL.md", "mech-skill-main/" + path)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "第一层目录"):
+                check(archive)
+        (self.tmp / "SKILL.md").write_text("root", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "遮挡"):
+            check(self.tmp)
+
     def test_skill_names_metadata_and_references(self):
         self.assertEqual(len(set(NAMES)), 8)
         self.assertEqual({p.name for p in SKILLS.glob("mech-*") if p.is_dir()}, set(NAMES))
@@ -30,7 +58,7 @@ class Distribution(Sandbox):
 
     def test_local_links_and_documented_json(self):
         paths = list(ROOT.glob("*.md"))
-        for directory in (SKILLS, ROOT / "docs", EXAMPLES):
+        for directory in (ROOT / "docs", ROOT / "packages", EXAMPLES, *(ROOT / n for n in NAMES)):
             paths.extend(directory.rglob("*.md"))
         for file in paths:
             content = file.read_text(encoding="utf-8")
@@ -54,6 +82,8 @@ class Distribution(Sandbox):
         self.cli("install.py", "--dest", dest, "mech-unknown", expected=1)
         self.assertFalse(dest.exists())
         self.cli("install.py", "--dest", SKILLS, expected=1)
+        self.cli("install.py", "--dest", ROOT / "mech-cards/scripts", "--dry-run", expected=1)
+        self.cli("install.py", "--dest", ROOT / ".agents/skills", "--dry-run")
 
     def test_selective_install_and_collision_before_any_copy(self):
         dest = self.tmp / "skills"

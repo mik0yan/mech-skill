@@ -28,8 +28,8 @@ python mech.py examples/sleeve/job.json --drawing examples/sleeve/drawing.pdf --
 ### 复算批量影响
 
 ```sh
-python skills/mech-handbook/scripts/calc.py stock examples/sleeve/job.json
-python skills/mech-quote/scripts/quote.py examples/sleeve/result/ledger.json --lots 1 20 100
+python mech-handbook/scripts/calc.py stock examples/sleeve/job.json
+python mech-quote/scripts/quote.py examples/sleeve/result/ledger.json --lots 1 20 100
 ```
 
 按 Ø55 × 30 mm 实心圆棒、密度 7850 kg/m³ 计，单件毛坯约 0.559508 kg。材料按 8 元/kg 计，作业费 22.40 元/件，准备费 104.80 元/批，其他费用 1.20 元/件。
@@ -55,8 +55,8 @@ python skills/mech-quote/scripts/quote.py examples/sleeve/result/ledger.json --l
 按[安装指南](../docs/guide.md)安装可选依赖后运行。
 
 ```sh
-python skills/mech-cards/scripts/word.py examples/sleeve/result/report.json --out build/MS-101.docx
-python skills/mech-fai/scripts/balloon.py examples/sleeve/job.json examples/sleeve/drawing.pdf --out build/MS-101-marked.pdf
+python mech-cards/scripts/word.py examples/sleeve/result/report.json --out build/MS-101.docx
+python mech-fai/scripts/balloon.py examples/sleeve/job.json examples/sleeve/drawing.pdf --out build/MS-101-marked.pdf
 ```
 
 两个 PDF 版本应保持同一页幅，五个气泡均须避开尺寸与注释。气泡 4 对应两个端面，位置 1 为首车端面，位置 2 为翻面端面。检查两行粗糙度的上限和单位。
@@ -86,7 +86,7 @@ python mech.py examples/sleeve/job.json --drawing examples/sleeve/drawing.pdf --
 
 ```sh
 python mech.py examples/plate/job.json --out build/plate
-python skills/mech-fixture/scripts/support.py --points 10 10 90 10 50 52 --load 50 24 --force 900
+python mech-fixture/scripts/support.py --points 10 10 90 10 50 52 --load 50 24 --force 900
 ```
 
 [工艺卡](plate/result/process.md)列出换装风险。[首检记录](plate/result/inspection.md)把孔径和 Y 坐标分别按左、右孔展开。竖向合力作用在三角形质心时，三个支点各承担 300 N。实际装夹还需复核侧向切削力、钻尖避让和变形。[核价](plate/result/quote.md)为 8 件共 622.40 元。
@@ -94,7 +94,7 @@ python skills/mech-fixture/scripts/support.py --points 10 10 90 10 50 52 --load 
 ## 3　双孔垫板变更到 C 版
 
 ```sh
-python skills/mech-drawing/scripts/compare.py examples/plate/job.json examples/review/job.json
+python mech-drawing/scripts/compare.py examples/plate/job.json examples/review/job.json
 python mech.py examples/review/job.json --out build/review
 ```
 
@@ -110,4 +110,4 @@ python mech.py examples/shop/job.json --workshop examples/shop/workshop.json --o
 
 [工单](shop/job.json)按编号 `SHOP-A` 和版次 `R2` 引用[独立清单](shop/workshop.json)。`SAW1` 停用，`SAW2` 为唯一可选工位，费率为 72 元/小时。[台账](shop/result/ledger.json)保留了清单版次及费率依据。将清单副本改成 `R1` 再运行，程序会拒绝混用版本。
 
-若只想用最少的字段跑一次，可运行 `python mech.py skills/mech-workflow/assets/minimal.json`。该工单自带一台示例设备，无需任何外部清单。
+若只想用最少的字段跑一次，可运行 `python mech.py mech-workflow/assets/minimal.json`。该工单自带一台示例设备，无需任何外部清单。

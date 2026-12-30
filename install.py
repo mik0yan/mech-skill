@@ -6,14 +6,13 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / "skills"
 NAMES = tuple("mech-" + x for x in (
     "workflow", "drawing", "process", "fixture", "handbook", "cards", "quote", "fai"
 ))
 
 
 def files(name):
-    base = SOURCE / name
+    base = ROOT / name
     if name not in NAMES or base.is_symlink() or not (base / "SKILL.md").is_file():
         raise ValueError(f"找不到可信技能目录 {name}")
     for f in sorted(base.rglob("*")):
@@ -33,8 +32,8 @@ def install(names, dest, dry_run=False):
         raise ValueError("未识别的技能 " + ", ".join(sorted(unknown)))
     names = NAMES if not names or "mech-workflow" in names else tuple(dict.fromkeys(names))
     dest = dest.expanduser().resolve()
-    if dest == SOURCE or SOURCE in dest.parents:
-        raise ValueError("请在源码 skills 目录外安装")
+    if dest == ROOT or any(dest.is_relative_to(ROOT / n) for n in NAMES):
+        raise ValueError("不能安装到仓库根目录或技能源码内部")
     collision = [n for n in names if (dest / n).exists() or (dest / n).is_symlink()]
     if collision:
         raise ValueError("已有同名目录，未写入任何项目。请使用新的 --dest 或先自行备份并移走 "

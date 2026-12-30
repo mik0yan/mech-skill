@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
-SKILLS = ROOT / "skills"
+SKILLS = ROOT
 sys.path.insert(0, str(ROOT))
 for folder in SKILLS.glob("mech-*/scripts"):
     sys.path.insert(0, str(folder))

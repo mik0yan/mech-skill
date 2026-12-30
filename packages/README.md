@@ -6,13 +6,13 @@
 
 | 单项下载 | 用途 | 源文件 |
 | --- | --- | --- |
-| [mech-drawing.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-drawing.zip) | 读图与换版 | [检查内容](../skills/mech-drawing/) |
-| [mech-process.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-process.zip) | 工序与设备 | [检查内容](../skills/mech-process/) |
-| [mech-fixture.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-fixture.zip) | 夹具和支承 | [检查内容](../skills/mech-fixture/) |
-| [mech-handbook.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-handbook.zip) | 工艺参数复算 | [检查内容](../skills/mech-handbook/) |
-| [mech-cards.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-cards.zip) | 工艺卡与 Word | [检查内容](../skills/mech-cards/) |
-| [mech-quote.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-quote.zip) | 批量成本与报价 | [检查内容](../skills/mech-quote/) |
-| [mech-fai.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-fai.zip) | 气泡标注与首件记录 | [检查内容](../skills/mech-fai/) |
+| [mech-drawing.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-drawing.zip) | 读图与换版 | [检查内容](../mech-drawing/) |
+| [mech-process.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-process.zip) | 工序与设备 | [检查内容](../mech-process/) |
+| [mech-fixture.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-fixture.zip) | 夹具和支承 | [检查内容](../mech-fixture/) |
+| [mech-handbook.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-handbook.zip) | 工艺参数复算 | [检查内容](../mech-handbook/) |
+| [mech-cards.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-cards.zip) | 工艺卡与 Word | [检查内容](../mech-cards/) |
+| [mech-quote.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-quote.zip) | 批量成本与报价 | [检查内容](../mech-quote/) |
+| [mech-fai.zip](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-fai.zip) | 气泡标注与首件记录 | [检查内容](../mech-fai/) |
 
 每个包内含对应的技能文档、提示配置、参考资料、脚本及 MIT 许可证。只下载技能包时，原图和办公样表可另见[应用示例](../examples/README.md)。
 

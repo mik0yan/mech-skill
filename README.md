@@ -2,7 +2,18 @@
 
 从一张零件图开始，整理图纸要求、选择工位、编制工艺卡、估算批量成本，再把每项检验要求对应到图上的气泡和首件记录。**8 个中文 Agent Skills** 可在 Codex 中组合使用。已有结构化工单时，Python 3.10+ 即可在本地复算。
 
-[下载全部技能](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-skills.zip) · [单项下载](packages/README.md) · [安装与使用](docs/guide.md) · [应用示例](examples/README.md) · [工单字段](skills/mech-workflow/references/job-v1.md) · [参考项目](docs/sources.md) · [验证与贡献](CONTRIBUTING.md)
+[下载全部技能](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-skills.zip) · [单项下载](packages/README.md) · [安装与使用](docs/guide.md) · [应用示例](examples/README.md) · [工单字段](mech-workflow/references/job-v1.md) · [参考项目](docs/sources.md) · [验证与贡献](CONTRIBUTING.md)
+
+## 从代码仓库导入
+
+在 CC Switch 的「技能 → 仓库管理」中填写以下两项。其他支持按目录读取 `SKILL.md` 的客户端也可以使用同一仓库。
+
+| 设置 | 填写内容 |
+| --- | --- |
+| 仓库 URL | `https://github.com/mik0yan/mech-skill` |
+| 分支 | `skills-only`（精简导入）或 `main`（含源码、文档、案例） |
+
+两个分支都在第一层提供 **8 个独立技能目录**，例如 `mech-drawing/SKILL.md`。使用全流程请安装全部八项。若仍显示 0，先刷新仓库，再查看[导入排查](docs/guide.md#导入后显示-0-个技能)或直接[下载整套技能 ZIP](https://raw.githubusercontent.com/mik0yan/mech-skill/main/packages/mech-skills.zip)。
 
 ## 先看一件定位隔套
 
@@ -30,7 +41,7 @@ python mech.py examples/sleeve/job.json --drawing examples/sleeve/drawing.pdf --
 预期打印 `DRAFT`、5 道工序、6 条检验记录。20 件的含税参考单价为 **45.18 元**，整批 **903.60 元**。打开 `build/demo/process.md`、`quote.md` 和 `inspection.md` 即可查看。`report.json` 记录输入摘要和追溯关系，`ledger.json` 可用于比较批量。
 
 ```sh
-python skills/mech-quote/scripts/quote.py build/demo/ledger.json --lots 1 20 100
+python mech-quote/scripts/quote.py build/demo/ledger.json --lots 1 20 100
 ```
 
 所有价格、机时、材料和测量数据均为教学假设。重复运行请更换输出目录。删除命令里的 `--out build/demo` 可只看摘要。
@@ -54,14 +65,14 @@ python install.py
 
 | 技能 | 适用任务 | 可复核的结果 |
 | --- | --- | --- |
-| [mech-workflow](skills/mech-workflow/SKILL.md) | 组合交付，检查工程工单 | 汇总工序、特性、工时、核价与暂停项 |
-| [mech-drawing](skills/mech-drawing/SKILL.md) | 读零件图、提取公差、比较版次 | 页图、来源摘要、特性台账与换版差异 |
-| [mech-process](skills/mech-process/SKILL.md) | 拟定路线，按车间清单选工位 | 工序依赖、可用设备、形成与检验对应表 |
-| [mech-fixture](skills/mech-fixture/SKILL.md) | 核对定位、换装和夹紧风险 | 装夹复核单、三点支承的竖向静力估算 |
-| [mech-handbook](skills/mech-handbook/SKILL.md) | 查证参数，复算毛坯和切削时间 | 公制算式、单位、适用条件与缺失参数 |
-| [mech-cards](skills/mech-cards/SKILL.md) | 生成工艺过程卡与首检计划 | Markdown、可编辑 Word、企业表格字段对照 |
-| [mech-quote](skills/mech-quote/SKILL.md) | 拆分材料、准备和作业费用 | 按批量列出成本、未税及含税参考价 |
-| [mech-fai](skills/mech-fai/SKILL.md) | PDF 气泡、首件检验、实测复核 | 气泡图、分位置记录、读数初筛与漏测项 |
+| [mech-workflow](mech-workflow/SKILL.md) | 组合交付，检查工程工单 | 汇总工序、特性、工时、核价与暂停项 |
+| [mech-drawing](mech-drawing/SKILL.md) | 读零件图、提取公差、比较版次 | 页图、来源摘要、特性台账与换版差异 |
+| [mech-process](mech-process/SKILL.md) | 拟定路线，按车间清单选工位 | 工序依赖、可用设备、形成与检验对应表 |
+| [mech-fixture](mech-fixture/SKILL.md) | 核对定位、换装和夹紧风险 | 装夹复核单、三点支承的竖向静力估算 |
+| [mech-handbook](mech-handbook/SKILL.md) | 查证参数，复算毛坯和切削时间 | 公制算式、单位、适用条件与缺失参数 |
+| [mech-cards](mech-cards/SKILL.md) | 生成工艺过程卡与首检计划 | Markdown、可编辑 Word、企业表格字段对照 |
+| [mech-quote](mech-quote/SKILL.md) | 拆分材料、准备和作业费用 | 按批量列出成本、未税及含税参考价 |
+| [mech-fai](mech-fai/SKILL.md) | PDF 气泡、首件检验、实测复核 | 气泡图、分位置记录、读数初筛与漏测项 |
 
 ## 如何理解结果
 

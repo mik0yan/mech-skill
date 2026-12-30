@@ -20,6 +20,8 @@ python -S -m unittest discover -s tests -v
 
 ## 检查技能包
 
+每个技能的入口直接放在仓库第一层的 `mech-名称/SKILL.md`。不要在仓库根部增加单独的 `SKILL.md`，它会使部分客户端停止向下搜索。每个名称仅保留一个入口，避免重复安装。运行 `python tools/check_import.py` 可检查布局。
+
 ```sh
 python install.py --dry-run --dest build/check
 python tools/package.py --out build/packages
@@ -28,6 +30,8 @@ python tools/package.py --out build/packages
 选择尚不存在的打包目录。`mech-skills.zip` 含完整八项，七个专项另有独立 ZIP。`SHA256SUMS` 记录每份 ZIP 的校验值。在同一环境和同一份源码上重复打包应产生相同的字节。将解压后的 `mech-*` 目录放在同一层，保留各自的 `LICENSE`、`agents`、`references` 和 `scripts`。
 
 发布改动过的技能时，将新生成的八份 ZIP 及校验清单一起更新到 `packages/`，再跑测试。测试会逐文件比对压缩包与技能源码，避免发布过时副本。
+
+`skills-only` 是专供仓库导入的轻量分支。发布新版时使用 `python install.py --dest build/for-import` 生成一套新目录，将它们与该分支的对应目录逐项核对，连同删除的旧文件一起复核。只在该分支中提交八个技能目录。下载分支 ZIP 后，用主分支的 `python tools/check_import.py` 加上下载文件路径，验证能读到八项。
 
 ## 手工验收
 
